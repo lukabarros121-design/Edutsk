@@ -1,3 +1,4 @@
+cat << 'EOF' > src/App.jsx
 import { useState } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
@@ -49,3 +50,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+EOF
