@@ -1,127 +1,95 @@
-import { useState } from 'react';
-import CardColeta from '../components/CardColeta';
+import { useState } from "react";
 
 export default function AreaRestrita() {
-  // 1. Estado inicial com array de objetos
-  const [coletas, setColetas] = useState([
-    { id: 1, titulo: 'Descarte de Baterias e Pilhas', endereco: 'Rua das Flores, 120 - Centro', categoria: 'Eletronicos', status: 'Pendente' },
-    { id: 2, titulo: 'Recolhimento de Papelão e PET', endereco: 'Av. Norte, 450 - Paulista', categoria: 'Reciclaveis', status: 'Agendado' },
-    { id: 3, titulo: 'Coleta de Óleo de Cozinha', endereco: 'Rua do Sol, 88 - Olinda', categoria: 'Organico', status: 'Pendente' },
+  const [agendamentos, setAgendamentos] = useState([
+    { id: 1, material: "Eletrônicos", local: "Ecoponto Centro", data: "2026-11-30" },
   ]);
-
-  // Estados do formulário (Cadastro / Edição)
-  const [titulo, setTitulo] = useState('');
-  const [endereco, setEndereco] = useState('');
-  const [categoria, setCategoria] = useState('Eletronicos');
+  const [material, setMaterial] = useState("");
+  const [local, setLocal] = useState("");
+  const [data, setData] = useState("");
   const [editandoId, setEditandoId] = useState(null);
 
-  // Estados de Pesquisa e Filtro
-  const [busca, setBusca] = useState('');
-  const [filtroCategoria, setFiltroCategoria] = useState('Todas');
-
-  // Função para Adicionar ou Salvar Edição
   const handleSalvar = (e) => {
     e.preventDefault();
-    if (!titulo.trim() || !endereco.trim()) return alert('Preencha título e endereço!');
+    if (!material.trim() || !local.trim() || !data) return;
 
     if (editandoId) {
-      // Atualiza item existente
-      setColetas(coletas.map((item) =>
-        item.id === editandoId ? { ...item, titulo, endereco, categoria } : item
-      ));
+      setAgendamentos(
+        agendamentos.map((item) =>
+          item.id === editandoId ? { ...item, material, local, data } : item
+        )
+      );
       setEditandoId(null);
     } else {
-      // Cria novo item
-      const novaColeta = {
-        id: Date.now(),
-        titulo,
-        endereco,
-        categoria,
-        status: 'Pendente'
-      };
-      setColetas([novaColeta, ...coletas]);
+      setAgendamentos([
+        ...agendamentos,
+        { id: Date.now(), material, local, data },
+      ]);
     }
 
-    setTitulo('');
-    setEndereco('');
-    setCategoria('Eletronicos');
+    setMaterial("");
+    setLocal("");
+    setData("");
   };
 
-  // Prepara o formulário para edição
   const handleEditar = (item) => {
     setEditandoId(item.id);
-    setTitulo(item.titulo);
-    setEndereco(item.endereco);
-    setCategoria(item.categoria);
+    setMaterial(item.material);
+    setLocal(item.local);
+    setData(item.data);
   };
 
-  // Remove item
   const handleExcluir = (id) => {
-    setColetas(coletas.filter((item) => item.id !== id));
+    setAgendamentos(agendamentos.filter((item) => item.id !== id));
   };
-
-  // Lógica de Filtro e Pesquisa combinados
-  const coletasFiltradas = coletas.filter((item) => {
-    const bateTexto = item.titulo.toLowerCase().includes(busca.toLowerCase()) ||
-                      item.endereco.toLowerCase().includes(busca.toLowerCase());
-    const bateCategoria = filtroCategoria === 'Todas' || item.categoria === filtroCategoria;
-    return bateTexto && bateCategoria;
-  });
 
   return (
-    <div className="painel-container">
-      <h2>Painel de Agendamentos e Pontos de Coleta</h2>
+    <section className="painel-container">
+      <h2>Área Restrita — Meus Agendamentos</h2>
 
-      {/* Formulário de Cadastro / Edição */}
-      <form onSubmit={handleSalvar} className="form-inline">
-        <input type="text" placeholder="Descrição do material (ex: Monitor antigo)" value={titulo} onChange={(e) => setTitulo(e.target.value)} />
-        <input type="text" placeholder="Endereço para coleta" value={endereco} onChange={(e) => setEndereco(e.target.value)} />
-        <select value={categoria} onChange={(e) => setCategoria(e.target.value)}>
-          <option value="Eletronicos">Eletrônicos</option>
-          <option value="Reciclaveis">Recicláveis</option>
-          <option value="Organico">Orgânico / Óleo</option>
-        </select>
-        <button type="submit" className="btn-primary">
-          {editandoId ? 'Salvar Alteração' : '+ Adicionar Coleta'}
-        </button>
-        {editandoId && (
-          <button type="button" onClick={() => { setEditandoId(null); setTitulo(''); setEndereco(''); }} className="btn-secondary">
-            Cancelar
-          </button>
-        )}
-      </form>
-
-      {/* Barra de Pesquisa e Filtro */}
-      <div className="filtros-bar">
+      <form onSubmit={handleSalvar} className="filtros-bar">
         <input
           type="text"
-          placeholder="🔍 Pesquisar por material ou endereço..."
-          value={busca}
-          onChange={(e) => setBusca(e.target.value)}
+          placeholder="Tipo de resíduo (ex.: Pilhas, Óleo)"
+          value={material}
+          onChange={(e) => setMaterial(e.target.value)}
+          required
         />
-        <select value={filtroCategoria} onChange={(e) => setFiltroCategoria(e.target.value)}>
-          <option value="Todas">Todas as Categorias</option>
-          <option value="Eletronicos">Eletrônicos</option>
-          <option value="Reciclaveis">Recicláveis</option>
-          <option value="Organico">Orgânico / Óleo</option>
-        </select>
-      </div>
+        <input
+          type="text"
+          placeholder="Ponto de coleta"
+          value={local}
+          onChange={(e) => setLocal(e.target.value)}
+          required
+        />
+        <input
+          type="date"
+          value={data}
+          onChange={(e) => setData(e.target.value)}
+          required
+        />
+        <button type="submit">
+          {editandoId ? "Salvar Edição" : "Agendar Coleta"}
+        </button>
+      </form>
 
-      {/* Listagem Dinâmica */}
       <div className="grid-cards">
-        {coletasFiltradas.length > 0 ? (
-          coletasFiltradas.map((item) => (
-            <CardColeta
-              key={item.id}
-              item={item}
-              onEditar={handleEditar}
-              onExcluir={handleExcluir}
-            />
-          ))
-        ) : (
-          <p className="empty-msg">Nenhum agendamento encontrado com esses filtros.</p>
-        )}
+        {agendamentos.map((item) => (
+          <article key={item.id} className="card-item">
+            <h3>{item.material}</h3>
+            <p><strong>Local:</strong> {item.local}</p>
+            <p><strong>Data:</strong> {item.data}</p>
+            <div style={{ display: "flex", gap: "8px", marginTop: "10px" }}>
+              <button type="button" onClick={() => handleEditar(item)}>
+                Editar
+              </button>
+              <button type="button" onClick={() => handleExcluir(item.id)}>
+                Excluir
+              </button>
+            </div>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   );
 }
