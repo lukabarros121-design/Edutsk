@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
-export default function Cadastro({ onCadastrar }) {
+export default function Cadastro({ usuariosCadastrados = [], onCadastrar }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -10,18 +10,29 @@ export default function Cadastro({ onCadastrar }) {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!nome.trim() || !email.includes("@") || senha.length < 4) {
-      setErro("Preencha nome, e-mail válido e senha com no mínimo 4 caracteres.");
+    const nomeLimpo = nome.trim();
+    const emailLimpo = email.trim().toLowerCase();
+
+    if (!nomeLimpo || !emailLimpo.includes("@") || senha.length < 4) {
+      setErro("Preencha nome, e-mail válido e senha com pelo menos 4 caracteres.");
       return;
     }
 
-    onCadastrar({ nome, email, senha });
+    const jaExiste = usuariosCadastrados.some(
+      (u) => u.email.toLowerCase() === emailLimpo
+    );
+    if (jaExiste) {
+      setErro("Este e-mail já está cadastrado. Vá para a tela de login.");
+      return;
+    }
+
+    onCadastrar({ nome: nomeLimpo, email: emailLimpo, senha });
     navigate("/login");
   };
 
   return (
     <section className="form-container">
-      <h2>Criar Conta</h2>
+      <h2>Criar Conta no EcoDescarte</h2>
       <form onSubmit={handleSubmit}>
         <input
           type="text"
@@ -39,7 +50,7 @@ export default function Cadastro({ onCadastrar }) {
         />
         <input
           type="password"
-          placeholder="Senha"
+          placeholder="Senha (mín. 4 caracteres)"
           value={senha}
           onChange={(e) => setSenha(e.target.value)}
           required
@@ -48,7 +59,7 @@ export default function Cadastro({ onCadastrar }) {
         <button type="submit">Cadastrar</button>
       </form>
       <p>
-        Já possui conta? <Link to="/login">Fazer login</Link>
+        Já tem conta? <Link to="/login">Fazer login</Link>
       </p>
     </section>
   );

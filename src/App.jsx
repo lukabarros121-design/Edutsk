@@ -18,7 +18,7 @@ export default function App() {
   const [usuarioLogado, setUsuarioLogado] = useState(null);
 
   const handleCadastrar = (novoUsuario) => {
-    setUsuarios([...usuarios, novoUsuario]);
+    setUsuarios((prev) => [...prev, novoUsuario]);
   };
 
   return (
@@ -30,14 +30,25 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home usuarioLogado={usuarioLogado} />} />
             <Route path="/coleta" element={<Coleta />} />
-            <Route path="/login" element={<Login usuariosCadastrados={usuarios} onLogin={setUsuarioLogado} />} />
-            <Route path="/cadastro" element={<Cadastro onCadastrar={handleCadastrar} />} />
+            <Route
+              path="/login"
+              element={<Login usuariosCadastrados={usuarios} onLogin={setUsuarioLogado} />}
+            />
+            <Route
+              path="/cadastro"
+              element={
+                <Cadastro
+                  usuariosCadastrados={usuarios}
+                  onCadastrar={handleCadastrar}
+                />
+              }
+            />
             <Route path="/recuperar-senha" element={<RecuperarSenha />} />
             <Route
               path="/restrita"
               element={
                 <RotaProtegida usuarioLogado={usuarioLogado}>
-                  <AreaRestrita />
+                  <AreaRestrita usuarioLogado={usuarioLogado} />
                 </RotaProtegida>
               }
             />
