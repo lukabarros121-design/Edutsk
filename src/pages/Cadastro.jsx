@@ -1,4 +1,3 @@
-cat << 'EOF' > src/pages/Cadastro.jsx
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -54,4 +53,3 @@ export default function Cadastro({ onCadastrar }) {
     </section>
   );
 }
-EOF

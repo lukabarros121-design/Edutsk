@@ -1,4 +1,3 @@
-cat << 'EOF' > src/pages/Home.jsx
 import { Link } from "react-router-dom";
 
 export default function Home({ usuarioLogado }) {
@@ -20,4 +19,3 @@ export default function Home({ usuarioLogado }) {
     </section>
   );
 }
-EOF

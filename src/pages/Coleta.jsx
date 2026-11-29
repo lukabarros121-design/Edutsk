@@ -1,4 +1,3 @@
-cat << 'EOF' > src/pages/Coleta.jsx
 import { useState } from "react";
 
 const PONTOS_COLETA = [
@@ -74,4 +73,3 @@ export default function Coleta() {
     </section>
   );
 }
-EOF
