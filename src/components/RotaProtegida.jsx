@@ -1,4 +1,3 @@
-cat << 'EOF' > src/components/RotaProtegida.jsx
 import { Navigate } from "react-router-dom";
 
 export default function RotaProtegida({ usuarioLogado, children }) {
@@ -8,4 +7,3 @@ export default function RotaProtegida({ usuarioLogado, children }) {
 
   return children;
 }
-EOF
