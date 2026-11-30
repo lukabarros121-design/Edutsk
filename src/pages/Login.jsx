@@ -10,7 +10,7 @@ export default function Login({ usuariosCadastrados, onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const usuarioEncontrado = usuariosCadastrados.find(
-      (u) => u.email === email && u.senha === senha
+      (u) => u.email.toLowerCase() === email.trim().toLowerCase() && u.senha === senha
     );
 
     if (!usuarioEncontrado) {
@@ -20,7 +20,7 @@ export default function Login({ usuariosCadastrados, onLogin }) {
 
     setErro("");
     onLogin(usuarioEncontrado);
-    navigate("/restrita");
+    navigate("/");
   };
 
   return (

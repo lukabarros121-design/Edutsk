@@ -1,14 +1,15 @@
-
 :root {
-  --verde-principal: #1b6b43;
-  --verde-escuro: #124b2e;
-  --verde-claro: #eaf6ef;
-  --texto-principal: #1e293b;
-  --texto-secundario: #475569;
-  --fundo-pagina: #f4f7f5;
-  --branco: #ffffff;
-  --borda: #dce5e0;
-  --sombra-suave: 0 4px 16px rgba(15, 23, 42, 0.06);
+  /* Paleta Deep Forest Loam */
+  --loam-profundo: #111813;
+  --loam-superficie: #19241c;
+  --loam-card: rgba(27, 39, 30, 0.92);
+  --loam-borda: #324637;
+  --musgo-principal: #4a8c5c;
+  --musgo-claro: #7bc48d;
+  --terracota-rafflesia: #b85d43;
+  --texto-claro: #edf3ee;
+  --texto-suave: #b4c4b8;
+  --sombra-floresta: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
 * {
@@ -19,50 +20,67 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--fundo-pagina);
-  color: var(--texto-principal);
-  line-height: 1.5;
+  background-color: var(--loam-profundo);
+  color: var(--texto-claro);
+  line-height: 1.55;
+  min-height: 100vh;
 }
 
+/* Fundo com a PNG da Rafflesia espalhada de forma organizada */
 .app-wrapper {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+
+.app-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/rafflesia.png");
+  background-repeat: repeat;
+  background-size: 210px 158px;
+  background-position: 24px 24px;
+  opacity: 0.08;
+  pointer-events: none;
 }
 
 .main-content {
   flex: 1;
   width: 100%;
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 32px 20px 48px;
+  padding: 32px 20px 56px;
 }
 
-/* Cabeçalho e Navegação */
+/* Cabeçalho com links diretos de 1 clique */
 .site-header {
-  background-color: var(--branco);
-  border-bottom: 1px solid var(--borda);
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  background-color: rgba(17, 24, 19, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--loam-borda);
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 30;
 }
 
 .header-inner {
-  max-width: 1120px;
+  max-width: 1140px;
   margin: 0 auto;
   padding: 14px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
 }
 
 .brand-logo {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
-  color: var(--verde-principal);
+  color: var(--musgo-claro);
   text-decoration: none;
   letter-spacing: -0.02em;
 }
@@ -71,15 +89,15 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .nav-links a,
 .btn-logout {
   text-decoration: none;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 8px 14px;
+  padding: 8px 13px;
   border-radius: 8px;
   border: 1px solid transparent;
   cursor: pointer;
@@ -87,46 +105,49 @@ body {
 }
 
 .nav-links a {
-  color: var(--texto-secundario);
+  color: var(--texto-suave);
   background: transparent;
 }
 
-.nav-links a:hover {
-  color: var(--verde-principal);
-  background-color: var(--verde-claro);
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--texto-claro);
+  background-color: var(--loam-superficie);
+  border-color: var(--loam-borda);
 }
 
 .btn-logout {
-  background-color: #fff1f2;
-  color: #be123c;
-  border-color: #fecdd3;
+  background-color: rgba(184, 93, 67, 0.18);
+  color: #f3a691;
+  border-color: rgba(184, 93, 67, 0.45);
 }
 
 .btn-logout:hover {
-  background-color: #ffe4e6;
+  background-color: rgba(184, 93, 67, 0.32);
 }
 
-/* Hero / Home */
+/* Hero / Destaque */
 .hero {
-  background: linear-gradient(135deg, var(--verde-principal) 0%, var(--verde-escuro) 100%);
-  color: var(--branco);
+  background: linear-gradient(135deg, #1d3123 0%, #142018 65%, #2a1d19 100%);
+  border: 1px solid var(--loam-borda);
   border-radius: 16px;
-  padding: 48px 32px;
-  box-shadow: var(--sombra-suave);
+  padding: 44px 32px;
+  box-shadow: var(--sombra-floresta);
   margin-bottom: 28px;
 }
 
 .hero h1 {
   font-size: clamp(1.8rem, 3.5vw, 2.5rem);
   font-weight: 800;
+  color: var(--texto-claro);
   margin-bottom: 12px;
   line-height: 1.2;
 }
 
 .hero p {
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   max-width: 680px;
-  opacity: 0.94;
+  color: var(--texto-suave);
   margin-bottom: 24px;
 }
 
@@ -145,7 +166,7 @@ button[type="submit"] {
   padding: 10px 18px;
   border-radius: 8px;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   text-decoration: none;
   cursor: pointer;
   border: none;
@@ -154,48 +175,40 @@ button[type="submit"] {
 
 .btn-primary,
 button[type="submit"] {
-  background-color: var(--verde-principal);
-  color: var(--branco);
+  background-color: var(--musgo-principal);
+  color: #ffffff;
 }
 
-.hero .btn-primary {
-  background-color: var(--branco);
-  color: var(--verde-escuro);
-}
-
-.hero .btn-primary:hover {
-  background-color: var(--verde-claro);
+.btn-primary:hover,
+button[type="submit"]:hover {
+  background-color: #3b744b;
 }
 
 .btn-secondary {
-  background-color: rgba(255, 255, 255, 0.14);
-  color: var(--branco);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background-color: var(--loam-superficie);
+  color: var(--texto-claro);
+  border: 1px solid var(--loam-borda);
 }
 
 .btn-secondary:hover {
-  background-color: rgba(255, 255, 255, 0.24);
+  border-color: var(--musgo-claro);
 }
 
-button[type="submit"]:hover {
-  background-color: var(--verde-escuro);
-}
-
-/* Formulários (Login / Cadastro / Recuperar Senha) */
+/* Formulários */
 .form-container {
   max-width: 440px;
-  margin: 12px auto;
-  background-color: var(--branco);
+  margin: 16px auto;
+  background-color: var(--loam-card);
   padding: 32px;
   border-radius: 14px;
-  border: 1px solid var(--borda);
-  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--loam-borda);
+  box-shadow: var(--sombra-floresta);
 }
 
 .form-container h2 {
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   margin-bottom: 20px;
-  color: var(--verde-escuro);
+  color: var(--musgo-claro);
 }
 
 .form-container form {
@@ -209,33 +222,37 @@ select {
   width: 100%;
   padding: 11px 14px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--loam-borda);
   font-size: 0.95rem;
-  background-color: var(--branco);
-  color: var(--texto-principal);
+  background-color: var(--loam-profundo);
+  color: var(--texto-claro);
+}
+
+input::placeholder {
+  color: #7d9182;
 }
 
 input:focus,
 select:focus {
   outline: none;
-  border-color: var(--verde-principal);
-  box-shadow: 0 0 0 3px rgba(27, 107, 67, 0.15);
+  border-color: var(--musgo-claro);
+  box-shadow: 0 0 0 3px rgba(123, 196, 141, 0.18);
 }
 
 .form-container p {
   margin-top: 16px;
   font-size: 0.9rem;
-  color: var(--texto-secundario);
+  color: var(--texto-suave);
 }
 
 .form-container a {
-  color: var(--verde-principal);
+  color: var(--musgo-claro);
   font-weight: 600;
   text-decoration: none;
 }
 
 .erro-msg {
-  color: #be123c;
+  color: #f3a691;
   font-size: 0.88rem;
   font-weight: 600;
 }
@@ -244,8 +261,9 @@ select:focus {
   margin-top: 14px;
   padding: 10px 14px;
   border-radius: 8px;
-  background-color: var(--verde-claro);
-  color: var(--verde-escuro);
+  background-color: rgba(74, 140, 92, 0.22);
+  border: 1px solid var(--musgo-principal);
+  color: var(--musgo-claro);
   font-size: 0.9rem;
   font-weight: 600;
 }
@@ -258,22 +276,22 @@ select:focus {
 }
 
 .painel-banner {
-  background-color: var(--branco);
-  border: 1px solid var(--borda);
-  border-left: 5px solid var(--verde-principal);
+  background-color: var(--loam-card);
+  border: 1px solid var(--loam-borda);
+  border-left: 5px solid var(--terracota-rafflesia);
   border-radius: 12px;
   padding: 22px 24px;
-  box-shadow: var(--sombra-suave);
+  box-shadow: var(--sombra-floresta);
 }
 
 .painel-banner h2 {
-  color: var(--verde-escuro);
+  color: var(--musgo-claro);
   font-size: 1.45rem;
   margin-bottom: 6px;
 }
 
 .painel-banner p {
-  color: var(--texto-secundario);
+  color: var(--texto-suave);
   font-size: 0.96rem;
 }
 
@@ -281,11 +299,11 @@ select:focus {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 12px;
-  background-color: var(--branco);
+  background-color: var(--loam-card);
   padding: 18px;
   border-radius: 12px;
-  border: 1px solid var(--borda);
-  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--loam-borda);
+  box-shadow: var(--sombra-floresta);
 }
 
 .grid-cards {
@@ -295,11 +313,11 @@ select:focus {
 }
 
 .card-item {
-  background: var(--branco);
+  background: var(--loam-card);
   padding: 20px;
   border-radius: 12px;
-  border: 1px solid var(--borda);
-  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--loam-borda);
+  box-shadow: var(--sombra-floresta);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -314,22 +332,23 @@ select:focus {
 
 .card-item h3 {
   font-size: 1.1rem;
-  color: var(--verde-escuro);
+  color: var(--texto-claro);
 }
 
 .status-badge {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: var(--verde-claro);
-  color: var(--verde-principal);
+  background-color: rgba(184, 93, 67, 0.2);
+  border: 1px solid rgba(184, 93, 67, 0.45);
+  color: #f4b39f;
   white-space: nowrap;
 }
 
 .card-item p {
   font-size: 0.92rem;
-  color: var(--texto-secundario);
+  color: var(--texto-suave);
 }
 
 .card-actions {
@@ -345,21 +364,21 @@ select:focus {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  border: 1px solid var(--borda);
-  background-color: var(--fundo-pagina);
-  color: var(--texto-principal);
+  border: 1px solid var(--loam-borda);
+  background-color: var(--loam-profundo);
+  color: var(--texto-claro);
 }
 
 .card-actions button:hover {
-  background-color: #e2e8f0;
+  border-color: var(--musgo-claro);
 }
 
 /* Rodapé */
 .site-footer {
-  background-color: var(--branco);
-  border-top: 1px solid var(--borda);
+  background-color: rgba(17, 24, 19, 0.94);
+  border-top: 1px solid var(--loam-borda);
   padding: 18px 20px;
   text-align: center;
   font-size: 0.88rem;
-  color: var(--texto-secundario);
+  color: var(--texto-suave);
 }
