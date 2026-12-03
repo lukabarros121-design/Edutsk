@@ -2,8 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function AreaRestrita({ usuarioLogado }) {
+  const chaveStorage = usuarioLogado?.email
+    ? `ecodescarte_agendamentos_${usuarioLogado.email.toLowerCase()}`
+    : "ecodescarte_agendamentos_geral";
+
   const [agendamentos, setAgendamentos] = useState(() => {
-    const salvos = localStorage.getItem("ecodescarte_agendamentos");
+    const salvos = localStorage.getItem(chaveStorage);
     if (salvos) {
       try {
         return JSON.parse(salvos);
@@ -16,7 +20,8 @@ export default function AreaRestrita({ usuarioLogado }) {
         id: 1,
         material: "Eletrônicos",
         local: "Ecoponto Centro",
-        data: "2026-12-05",
+        data: "2026-12-08",
+        status: "Agendado",
       },
     ];
   });
@@ -27,11 +32,29 @@ export default function AreaRestrita({ usuarioLogado }) {
   const [editandoId, setEditandoId] = useState(null);
 
   useEffect(() => {
-    localStorage.setItem(
-      "ecodescarte_agendamentos",
-      JSON.stringify(agendamentos)
-    );
-  }, [agendamentos]);
+    const salvos = localStorage.getItem(chaveStorage);
+    if (salvos) {
+      try {
+        setAgendamentos(JSON.parse(salvos));
+        return;
+      } catch {
+        // segue para padrao
+      }
+    }
+    setAgendamentos([
+      {
+        id: 1,
+        material: "Eletrônicos",
+        local: "Ecoponto Centro",
+        data: "2026-12-08",
+        status: "Agendado",
+      },
+    ]);
+  }, [chaveStorage]);
+
+  useEffect(() => {
+    localStorage.setItem(chaveStorage, JSON.stringify(agendamentos));
+  }, [chaveStorage, agendamentos]);
 
   const handleSalvar = (e) => {
     e.preventDefault();
@@ -47,7 +70,7 @@ export default function AreaRestrita({ usuarioLogado }) {
     } else {
       setAgendamentos([
         ...agendamentos,
-        { id: Date.now(), material, local, data },
+        { id: Date.now(), material, local, data, status: "Agendado" },
       ]);
     }
 
@@ -63,7 +86,21 @@ export default function AreaRestrita({ usuarioLogado }) {
     setData(item.data);
   };
 
+  const handleAlternarStatus = (id) => {
+    setAgendamentos(
+      agendamentos.map((item) =>
+        item.id === id
+          ? {
+              ...item,
+              status: item.status === "Concluído" ? "Agendado" : "Concluído",
+            }
+          : item
+      )
+    );
+  };
+
   const handleExcluir = (id) => {
+    if (!window.confirm("Deseja realmente excluir este agendamento?")) return;
     setAgendamentos(agendamentos.filter((item) => item.id !== id));
   };
 
@@ -75,8 +112,8 @@ export default function AreaRestrita({ usuarioLogado }) {
           {usuarioLogado?.nome ? ` — Olá, ${usuarioLogado.nome}` : ""}
         </h2>
         <p>
-          Registre e gerencie seus descartes abaixo. Precisa conferir onde
-          entregar ou como separar? Acesse em um clique{" "}
+          Gerencie seus agendamentos individuais abaixo. Precisa conferir onde
+          entregar ou como preparar cada material? Acesse em um clique{" "}
           <Link to="/coleta" style={{ color: "#7bc48d", fontWeight: 600 }}>
             Pontos de Coleta
           </Link>{" "}
@@ -114,30 +151,39 @@ export default function AreaRestrita({ usuarioLogado }) {
         </button>
       </form>
 
-      <div className="grid-cards">
-        {agendamentos.map((item) => (
-          <article key={item.id} className="card-item">
-            <div className="card-header">
-              <h3>{item.material}</h3>
-              <span className="status-badge">Agendado</span>
-            </div>
-            <p>
-              <strong>Ponto:</strong> {item.local}
-            </p>
-            <p>
-              <strong>Data:</strong> {item.data}
-            </p>
-            <div className="card-actions">
-              <button type="button" onClick={() => handleEditar(item)}>
-                Editar
-              </button>
-              <button type="button" onClick={() => handleExcluir(item.id)}>
-                Excluir
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+      {agendamentos.length === 0 ? (
+        <div className="painel-banner">
+          <p>Você ainda não possui agendamentos registrados. Use o formulário acima para criar o primeiro.</p>
+        </div>
+      ) : (
+        <div className="grid-cards">
+          {agendamentos.map((item) => (
+            <article key={item.id} className="card-item">
+              <div className="card-header">
+                <h3>{item.material}</h3>
+                <span className="status-badge">{item.status || "Agendado"}</span>
+              </div>
+              <p>
+                <strong>Ponto:</strong> {item.local}
+              </p>
+              <p>
+                <strong>Data:</strong> {item.data}
+              </p>
+              <div className="card-actions">
+                <button type="button" onClick={() => handleAlternarStatus(item.id)}>
+                  {item.status === "Concluído" ? "Reabrir" : "Concluir"}
+                </button>
+                <button type="button" onClick={() => handleEditar(item)}>
+                  Editar
+                </button>
+                <button type="button" onClick={() => handleExcluir(item.id)}>
+                  Excluir
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
