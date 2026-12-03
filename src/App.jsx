@@ -1,149 +1,99 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
-}
-
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
+import RotaProtegida from './components/RotaProtegida';
 import Home from './pages/Home';
-import Sobre from './pages/Sobre';
+import Login from './pages/Login';
+import Cadastro from './pages/Cadastro';
+import RecuperarSenha from './pages/RecuperarSenha';
+import AreaRestrita from './pages/AreaRestrita';
 import Coleta from './pages/Coleta';
-import Agendamento from './pages/Agendamento';
-import Contato from './pages/Contato';
+import GuiaResiduos from './pages/GuiaResiduos';
+import Sobre from './pages/Sobre';
+import './App.css';
 
-function App() {
+const USUARIOS_INICIAIS = [
+  { nome: 'Luka Gabriel', email: 'luka@ecodescarte.com', senha: '123456' },
+  { nome: 'Yuri Miguel', email: 'yuri@ecodescarte.com', senha: '123456' },
+  { nome: 'Marcús Vinícius', email: 'marcus@ecodescarte.com', senha: '123456' }
+];
+
+export default function App() {
+  const [usuarios, setUsuarios] = useState(() => {
+    const salvos = localStorage.getItem('ecodescarte_usuarios');
+    if (!salvos) return USUARIOS_INICIAIS;
+    try {
+      const parsed = JSON.parse(salvos);
+      return Array.isArray(parsed) && parsed.length > 0 ? parsed : USUARIOS_INICIAIS;
+    } catch {
+      return USUARIOS_INICIAIS;
+    }
+  });
+
+  const [usuarioLogado, setUsuarioLogado] = useState(() => {
+    const logado = localStorage.getItem('ecodescarte_logado');
+    try {
+      return logado ? JSON.parse(logado) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('ecodescarte_usuarios', JSON.stringify(usuarios));
+  }, [usuarios]);
+
+  useEffect(() => {
+    if (usuarioLogado) {
+      localStorage.setItem('ecodescarte_logado', JSON.stringify(usuarioLogado));
+    } else {
+      localStorage.removeItem('ecodescarte_logado');
+    }
+  }, [usuarioLogado]);
+
+  const handleCadastrar = (novoUsuario) => {
+    setUsuarios((prev) => [...prev, novoUsuario]);
+  };
+
   return (
     <BrowserRouter>
-      <Header />
-      <main style={{ minHeight: '80vh', padding: '20px' }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/coleta" element={<Coleta />} />
-          <Route path="/agendamento" element={<Agendamento />} />
-          <Route path="/contato" element={<Contato />} />
-        </Routes>
-      </main>
-      <Footer />
+      <div className="app-wrapper">
+        <Header usuarioLogado={usuarioLogado} onLogout={() => setUsuarioLogado(null)} />
+
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Home usuarioLogado={usuarioLogado} />} />
+            <Route path="/coleta" element={<Coleta />} />
+            <Route path="/guia" element={<GuiaResiduos />} />
+            <Route path="/sobre" element={<Sobre />} />
+            <Route
+              path="/login"
+              element={<Login usuariosCadastrados={usuarios} onLogin={setUsuarioLogado} />}
+            />
+            <Route
+              path="/cadastro"
+              element={
+                <Cadastro
+                  usuariosCadastrados={usuarios}
+                  onCadastrar={handleCadastrar}
+                />
+              }
+            />
+            <Route path="/recuperar-senha" element={<RecuperarSenha />} />
+            <Route
+              path="/restrita"
+              element={
+                <RotaProtegida usuarioLogado={usuarioLogado}>
+                  <AreaRestrita usuarioLogado={usuarioLogado} />
+                </RotaProtegida>
+              }
+            />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
     </BrowserRouter>
   );
 }
-
-export default App
