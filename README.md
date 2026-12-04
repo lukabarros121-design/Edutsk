@@ -27,14 +27,12 @@ Desenvolver uma aplicação web em React com fluxo simulado de autenticação, r
 
 ## 👥 Integrantes do Grupo
 - Luka Gabriel Sales Barros — Matrícula: 01816224
-- [Nome do Integrante 2] — Matrícula: [Matrícula]
-- [Nome do Integrante 3] — Matrícula: [Matrícula]
+- Yuri Miguel Pereira Cordeiro — Matrícula: 01800619
+- Marcus Vinícius Loiola — Matrícula: 01831468
 
 ## 🌐 Deploy / Aplicação Online
-- **Link do deploy:** `[Adicionar link da Vercel / Netlify na reta final]`
+- **Link do deploy:** `(https://edutsk-8ucc.vercel.app)
 
-## 🖼️ Capturas de Tela
-- `[Inserir print da tela de Login / Área Restrita / Filtros na reta final]`
 
 ## ▶️ Como Executar o Projeto Localmente
 
